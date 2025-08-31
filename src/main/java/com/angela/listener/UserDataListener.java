@@ -4,6 +4,7 @@ package com.angela.listener;
 import com.alibaba.excel.context.AnalysisContext;
 import com.alibaba.excel.event.AnalysisEventListener;
 import com.angela.entity.UserData;
+import lombok.Getter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,9 +13,12 @@ public class UserDataListener extends AnalysisEventListener<UserData> {
 
     private List<UserData> list = new ArrayList<>();
 
+    @Getter
+    private int rowCount=0;
     @Override
     public void invoke(UserData data, AnalysisContext context) {
         // 每读取一行会调用一次
+        rowCount++;
         list.add(data);
     }
 
